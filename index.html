@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>meoooo ❤️</title>
+<title>meooooow ❤️</title>
 
 <style>
 *{
@@ -13,32 +13,56 @@
 
 body{
     overflow:hidden;
+    background:black;
     height:100vh;
-    background:radial-gradient(circle at center,#111 0%,#000 70%);
+    font-family:Arial, sans-serif;
+}
+
+/* TELA INICIAL */
+#startScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url("salsicha.png") center/cover no-repeat;
     display:flex;
     justify-content:center;
     align-items:center;
+    flex-direction:column;
 }
 
-/* névoa suave */
-body::after{
+/* camada escura por cima da imagem */
+#startScreen::after{
     content:"";
     position:absolute;
     width:100%;
     height:100%;
-    background:radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
-    animation:fog 6s infinite alternate ease-in-out;
+    background:rgba(0,0,0,0.6);
 }
 
-@keyframes fog{
-    from{opacity:0.2;}
-    to{opacity:0.4;}
-}
-
-.container{
+#startText{
     position:relative;
-    width:600px;
-    height:600px;
+    font-size:60px;
+    color:#ff0000;
+    cursor:pointer;
+    z-index:2;
+    text-shadow:
+        0 0 5px #ff0000,
+        0 0 15px #ff0000,
+        0 0 30px #ff0000,
+        0 0 60px #ff0000;
+    transition:0.3s;
+}
+
+#startText:hover{
+    transform:scale(1.1);
+}
+
+/* CONTAINER DO CORAÇÃO */
+#heartContainer{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
 }
 
 .word{
@@ -46,35 +70,41 @@ body::after{
     font-size:18px;
     font-weight:bold;
     color:#ff0000;
-    font-family:Arial, sans-serif;
     text-shadow:
         0 0 5px #ff0000,
-        0 0 10px #ff0000,
-        0 0 20px #ff0000,
-        0 0 40px #ff1a1a,
-        0 0 80px #ff0000;
+        0 0 15px #ff0000,
+        0 0 30px #ff0000,
+        0 0 60px #ff0000;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="heart"></div>
+<div id="startScreen">
+    <div id="startText">meooooow</div>
+</div>
+
+<div id="heartContainer"></div>
 
 <script>
-const container = document.getElementById("heart");
-const total = 180;
+const startText = document.getElementById("startText");
+const startScreen = document.getElementById("startScreen");
+const heartContainer = document.getElementById("heartContainer");
+
+let total = 200;
 let angleOffset = 0;
+let words = [];
 
 for(let i=0;i<total;i++){
     let span = document.createElement("span");
-    span.className = "word";
-    span.innerText = "I LOVE YOU";
-    container.appendChild(span);
+    span.className="word";
+    span.innerText="I LOVE YOU";
+    heartContainer.appendChild(span);
+    words.push(span);
 }
 
 function animate(){
-    const words = document.querySelectorAll(".word");
     let t = angleOffset;
 
     words.forEach((word,i)=>{
@@ -86,15 +116,19 @@ function animate(){
               - 2 * Math.cos(3*angle)
               - Math.cos(4*angle);
 
-        word.style.left = 300 + x*15 + "px";
-        word.style.top  = 300 - y*15 + "px";
+        word.style.left = window.innerWidth/2 + x*18 + "px";
+        word.style.top  = window.innerHeight/2 - y*18 + "px";
     });
 
-    angleOffset += 0.01;
+    angleOffset += 0.02;
     requestAnimationFrame(animate);
 }
 
-animate();
+startText.onclick = function(){
+    startScreen.style.display="none";
+    heartContainer.style.display="block";
+    animate();
+}
 </script>
 
 </body>
