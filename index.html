@@ -23,14 +23,13 @@ body{
     position:absolute;
     width:100%;
     height:100%;
-    background:url("salsicha.png") center/cover no-repeat;
+    background:url("Salsicha.png") center/cover no-repeat;
     display:flex;
     justify-content:center;
     align-items:center;
-    flex-direction:column;
 }
 
-/* camada escura por cima da imagem */
+/* escurece a imagem */
 #startScreen::after{
     content:"";
     position:absolute;
@@ -57,7 +56,7 @@ body{
     transform:scale(1.1);
 }
 
-/* CONTAINER DO CORAÇÃO */
+/* CORAÇÃO */
 #heartContainer{
     position:absolute;
     width:100%;
@@ -87,10 +86,13 @@ body{
 
 <div id="heartContainer"></div>
 
+<audio id="music" src="angell.mp3" loop></audio>
+
 <script>
 const startText = document.getElementById("startText");
 const startScreen = document.getElementById("startScreen");
 const heartContainer = document.getElementById("heartContainer");
+const music = document.getElementById("music");
 
 let total = 200;
 let angleOffset = 0;
@@ -127,6 +129,7 @@ function animate(){
 startText.onclick = function(){
     startScreen.style.display="none";
     heartContainer.style.display="block";
+    music.play();
     animate();
 }
 </script>
