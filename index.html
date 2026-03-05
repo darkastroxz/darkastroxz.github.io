@@ -1,16 +1,83 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Angell 💙</title>
+<meta charset="UTF-8">
+<title>Angell 💙</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 40px;
+    z-index: 2;
+    position: relative;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
 </head>
-<body style="background:black; color:white; text-align:center; margin-top:100px;">
 
-    <h1>💙 This site is for you 💙</h1>
+<body>
 
-    <audio autoplay loop controls>
-        <source src="Angell.mp3" type="audio/mpeg">
-        Seu navegador não suporta áudio.
-    </audio>
+<h1>💙 This site is for you 💙</h1>
+
+<audio autoplay loop controls>
+    <source src="Angell.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="heartCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("heartCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let t = 0;
+
+function heartFunction(t) {
+    let x = 16 * Math.pow(Math.sin(t), 3);
+    let y = 13 * Math.cos(t) - 5 * Math.cos(2*t)
+          - 2 * Math.cos(3*t) - Math.cos(4*t);
+    return {x: x, y: -y};
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for(let i = 0; i < 100; i++) {
+        let angle = t + i * 0.1;
+        let pos = heartFunction(angle);
+
+        let scale = 15;
+        let x = canvas.width/2 + pos.x * scale;
+        let y = canvas.height/2 + pos.y * scale;
+
+        ctx.font = "20px Arial";
+        ctx.fillStyle = "cyan";
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = "cyan";
+        ctx.fillText("I LOVE YOU", x, y);
+    }
+
+    t += 0.02;
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
 
 </body>
 </html>
